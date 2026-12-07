@@ -820,7 +820,7 @@ exports.init = init;
                 templateToggleAltShow = "Show password",
                 templateToggleAltHide = "Hide password",
                 isRememberEnabled = true,
-                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"bc96c33391f08f5be53242ceb1d88632"};
+                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"b4ad07c831ba55c76d8530513ff46dc0"};
 
             // you can edit these values to customize some of the behavior of StatiCrypt
             const templateConfig = {
@@ -833,7 +833,7 @@ exports.init = init;
             let staticrypt = null;
 
             async function loadPayloadAndInit() {
-                const urls = Array.from({ length: 8 }, (_, i) => "payload." + i);
+                const urls = Array.from({ length: 28 }, (_, i) => "payload." + i);
                 const responses = await Promise.all(urls.map((u) => fetch(u, { cache: "no-store" })));
                 if (responses.some((r) => !r.ok)) {
                     throw new Error("payload missing");
