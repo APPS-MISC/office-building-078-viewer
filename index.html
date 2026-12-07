@@ -833,15 +833,13 @@ exports.init = init;
             let staticrypt = null;
 
             async function loadPayloadAndInit() {
-                const [res0, res1] = await Promise.all([
-                    fetch("payload.0", { cache: "no-store" }),
-                    fetch("payload.1", { cache: "no-store" }),
-                ]);
-                if (!res0.ok || !res1.ok) {
+                const urls = Array.from({ length: 8 }, (_, i) => "payload." + i);
+                const responses = await Promise.all(urls.map((u) => fetch(u, { cache: "no-store" })));
+                if (responses.some((r) => !r.ok)) {
                     throw new Error("payload missing");
                 }
-                const [part0, part1] = await Promise.all([res0.text(), res1.text()]);
-                staticryptConfig.staticryptEncryptedMsgUniqueVariableName = part0.trim() + part1.trim();
+                const parts = await Promise.all(responses.map((r) => r.text()));
+                staticryptConfig.staticryptEncryptedMsgUniqueVariableName = parts.map((p) => p.trim()).join("");
                 staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
             }
 
